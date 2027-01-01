@@ -861,6 +861,28 @@ function serializeUser(userDocument) {
   };
 }
 
+function serializePublicShipment(shipment) {
+  const milestones = normalizeMilestones(
+    shipment.milestones,
+    shipment.status,
+    shipment.updatedAt,
+    shipment.milestoneCompletionMode
+  );
+  const status = deriveShipmentStatus(milestones);
+  return {
+    id: shipment.id,
+    statusAr: status.ar,
+    status: status.en,
+    milestoneSequence: buildMilestoneSequence(milestones).map((step) => ({
+      titleAr: step.titleAr,
+      icon: step.icon,
+      visualState: step.visualState,
+      labelAr: step.labelAr,
+      estimatedDate: step.estimatedDate,
+    })),
+  };
+}
+
 function serializeShipment(document) {
   const shipment = document.toObject ? document.toObject() : document;
   const milestoneCompletionMode = resolveMilestoneCompletionMode(shipment.milestoneCompletionMode);
@@ -2367,14 +2389,18 @@ app.get('/api/shipments/:trackingNumber', requireAuth, async (req, res) => {
 });
 
 app.get('/api/shipment/:trackingNumber', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
   const trackingNumber = normalizeTrackingId(req.params.trackingNumber);
-  const shipment = await Shipment.findOne({ id: trackingNumber });
+  const shipment = await Shipment.findOne(
+    { id: trackingNumber },
+    'id status milestones updatedAt milestoneCompletionMode -_id'
+  );
 
   if (!shipment) {
     return res.status(404).json({ message: 'Shipment not found.' });
   }
 
-  res.json(serializeShipment(shipment));
+  res.json(serializePublicShipment(shipment));
 });
 
 app.delete('/api/shipments/:trackingNumber', requireAuth, deleteShipmentRecord);

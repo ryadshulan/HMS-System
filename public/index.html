@@ -284,14 +284,6 @@
             font-weight: 700;
         }
 
-        .tracking-note {
-            padding: 12px 14px;
-            border-radius: 14px;
-            background: rgba(241, 103, 54, 0.08);
-            color: #9a502b;
-            margin-bottom: 20px;
-        }
-
         .milestone-stepper {
             display: flex;
             flex-direction: column;
@@ -824,7 +816,6 @@
                                 <span>${escapeHtml(shipment.statusAr || shipment.status || '')}</span>
                             </span>
                         </div>
-                        ${shipment.updateNote ? `<div class="tracking-note"><strong>ملاحظة التحديث:</strong> ${escapeHtml(shipment.updateNote)}</div>` : ''}
                         <div class="milestone-stepper">
                             ${stepsHtml}
                         </div>

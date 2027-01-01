@@ -118,7 +118,7 @@ async function run() {
       }),
     });
 
-    const legacyView = await request(`/api/shipment/${legacyTrackingNumber}`);
+    const legacyView = await request(`/api/shipments/${legacyTrackingNumber}`);
     const delayedMilestones = structuredClone(initialMilestones);
     delayedMilestones.originWarehouse.estimatedDate = '2099-02-01';
     const delayed = await request('/api/shipments', {
@@ -168,7 +168,7 @@ async function run() {
       manualCompletionPreserved:
         manual.shipment.milestones.loadingOnBoard.manualCompleted === true,
       publicViewContainsEstimatedDate:
-        publicView.milestones.loadingOnBoard.estimatedDate === '2099-12-31',
+        publicView.milestoneSequence[2].estimatedDate === '2099-12-31',
       adenPortTitleUpdated: adenTitle === 'وصول ميناء عدن',
     };
 

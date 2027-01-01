@@ -8,7 +8,7 @@
     "test:facebook": "node tests/facebook-news.unit.js",
     "test:seo": "node tests/seo.unit.js",
     "test:legal": "node tests/legal-pages.unit.js",
-    "test:milestones": "node tests/milestone-dates.integration.js",
+    "test:milestones": "node --test tests/public-tracking.unit.js && node tests/milestone-dates.integration.js",
     "test:whatsapp": "node tests/whatsapp-crm.integration.js",
     "test:password-recovery": "node tests/password-recovery.integration.js",
     "test:analytics": "node tests/site-analytics.integration.js",
