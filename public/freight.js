@@ -5,8 +5,8 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const tau = Math.PI * 2;
 const truck = new Image();
 const ship = new Image();
-truck.src = '/truck.webp';
-ship.src = '/ship.webp';
+truck.src = '/truck.webp?v=056de723389a';
+ship.src = '/ship.webp?v=32cfe71746cb';
 
 function path(commands, color, width, blur = 0) {
   ctx.save();
