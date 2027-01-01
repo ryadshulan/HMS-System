@@ -169,12 +169,27 @@
         .hero-section {
             position: relative;
             overflow: hidden;
-            padding: 105px 20px 90px;
-            background:
-                radial-gradient(circle at 20% 20%, rgba(241, 103, 54, 0.12), transparent 32%),
-                radial-gradient(circle at 80% 15%, rgba(43, 92, 106, 0.14), transparent 30%),
-                linear-gradient(180deg, #e8f2f5 0%, #f4f8fb 100%);
+            padding: 0 20px;
+            background: #edf4f7;
             text-align: center;
+        }
+
+        .tracking-intro {
+            position: relative;
+            padding: 112px 0 126px;
+        }
+
+        #freight {
+            position: absolute;
+            top: 0;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #trackingResult:not(:empty) {
+            padding-bottom: 48px;
         }
 
         .hero-section h1,
@@ -187,15 +202,32 @@
 
         .hero-section h1 {
             color: var(--primary-color);
-            font-size: clamp(2rem, 4vw, 3rem);
+            font-size: 3rem;
             font-weight: 900;
-            margin-bottom: 12px;
+            margin: 0 auto 12px;
+            text-wrap: balance;
         }
 
-        .hero-section p {
+        .tracking-intro p {
             font-size: 1.15rem;
             color: #4f636d;
-            margin-bottom: 42px;
+            max-width: 750px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+            text-wrap: balance;
+        }
+
+        @media (max-width: 1199px) {
+            .tracking-intro { padding: 68px 0 224px; }
+            .hero-section h1 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 900px) {
+            .tracking-intro { padding: 48px 0 clamp(165px, 40vw, 224px); }
+            .hero-section h1 { font-size: 2rem; }
+            .tracking-intro p { font-size: 1rem; margin-bottom: 24px; }
+            .tracking-box button { justify-content: center; }
+            .tracking-box input { min-width: 0; padding-inline: 8px; }
         }
 
         .tracking-box {
@@ -655,16 +687,19 @@
 
     <main>
     <section class="hero-section">
-        <h1>الشحن من الصين إلى اليمن وتتبع الحاويات</h1>
-        <p>حلقة الوصل الموثوقة بين الصين واليمن لخدمات التجميع والشحن البحري والتخليص الجمركي، مع تحديثات واضحة لكل مرحلة.</p>
+        <div class="tracking-intro">
+            <canvas id="freight" aria-hidden="true"></canvas>
+            <h1>الشحن من الصين إلى اليمن وتتبع الحاويات</h1>
+            <p>حلقة الوصل الموثوقة بين الصين واليمن لخدمات التجميع والشحن البحري والتخليص الجمركي، مع تحديثات واضحة لكل مرحلة.</p>
 
-        <div class="tracking-box">
-            <input type="text" placeholder="أدخل رقم الحاوية مثل HMSU-123" id="trackingNumber" autocomplete="off">
-            <button onclick="trackShipment()" aria-label="تتبع الحاوية"><i class="fas fa-search"></i> تتبع الآن</button>
+            <div class="tracking-box">
+                <input type="text" placeholder="أدخل رقم الحاوية مثل HMSU-123" id="trackingNumber" autocomplete="off">
+                <button onclick="trackShipment()" aria-label="تتبع الحاوية"><i class="fas fa-search"></i> تتبع الآن</button>
+            </div>
         </div>
-
         <div id="trackingResult" style="max-width: 760px; margin: 0 auto;"></div>
     </section>
+    <script type="module" src="/freight.js"></script>
 
     <section id="services" class="section" style="background-color: #fff;">
         <h2 class="section-title">خدماتنا الأساسية</h2>
